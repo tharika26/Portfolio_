@@ -9,9 +9,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const roles = ["Frontend Developer", "React Developer", "UI/UX Enthusiast", "AI/ML Explorer", "Generative AI Developer"];
 const services = [
-  { title: "AI solutions", short: "AI SOLUTIONS", color: "#8a6a4f", note: "Useful intelligence, kept simple.", icon: "01", points: ["Exploring data and selecting suitable AI models", "Integrating machine learning and generative AI", "Turning AI experiments into usable applications"] },
+  { title: "AI solutions", short: "AI SOLUTIONS", color: "#8a6a4f", note: "Useful intelligence, kept simple.", icon: "01", points: ["Exploring data and selecting suitable AI models", "Integrate machine learning and generative AI", "Turning AI experiments into usable applications"] },
   { title: "UI/UX design", short: "UI / UX DESIGN", color: "#788675", note: "Make the complex feel simple.", icon: "02", points: ["Understanding users before designing", "Creating intuitive layouts and user journeys", "Turning designs into smooth, responsive interfaces"] },
-  { title: "Web development", short: "WEB DEVELOPMENT", color: "#354b70", note: "Thoughtful from the first click.", icon: "03", points: ["Turning ideas into functional websites", "Building frontend and backend from scratch", "Testing, refining, and deploying projects"] },
+  { title: "Web development", short: "WEB DEVELOPMENT", color: "#354b70", note: "Thoughtful from the first click.", icon: "03", points: ["Turning ideas into functional websites", "Building both frontend and backend ", "Testing, refining, and deploying projects"] },
   { title: "App development", short: "APP DEVELOPMENT", color: "#816376", note: "Small details. Big difference.", icon: "04", points: ["Breaking real-world problems into useful features", "Connecting APIs, databases, and application logic", "Building, debugging, and delivering complete applications"] },
 ];
 const projects = [
