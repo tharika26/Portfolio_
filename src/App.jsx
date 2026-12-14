@@ -9,10 +9,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 const roles = ["Frontend Developer", "React Developer", "UI/UX Enthusiast", "AI/ML Explorer", "Generative AI Developer"];
 const services = [
-  { title: "Web development", short: "WEB DEVELOPMENT", color: "#354b70", note: "Thoughtful from the first click.", icon: "01", points: ["Responsive React websites", "Fast, accessible interfaces", "Full-stack experiences with Node.js"] },
-  { title: "App development", short: "APP DEVELOPMENT", color: "#816376", note: "Small details. Big difference.", icon: "02", points: ["Real-world tools that feel easy", "Clear, useful data dashboards", "Interfaces that work on the go"] },
-  { title: "UI/UX design", short: "UI / UX DESIGN", color: "#788675", note: "Make the complex feel simple.", icon: "03", points: ["Research-informed user flows", "Wireframes and visual design", "Prototypes made to be tested"] },
-  { title: "AI solutions", short: "AI SOLUTIONS", color: "#8a6a4f", note: "Useful intelligence, kept simple.", icon: "04", points: ["Document question answering with RAG", "AI image generation and editing tools", "Machine learning demos with FastAPI"] },
+  { title: "AI solutions", short: "AI SOLUTIONS", color: "#8a6a4f", note: "Useful intelligence, kept simple.", icon: "01", points: ["Exploring data and selecting suitable AI models", "Integrating machine learning and generative AI", "Turning AI experiments into usable applications"] },
+  { title: "UI/UX design", short: "UI / UX DESIGN", color: "#788675", note: "Make the complex feel simple.", icon: "02", points: ["Understanding users before designing", "Creating intuitive layouts and user journeys", "Turning designs into smooth, responsive interfaces"] },
+  { title: "Web development", short: "WEB DEVELOPMENT", color: "#354b70", note: "Thoughtful from the first click.", icon: "03", points: ["Turning ideas into functional websites", "Building frontend and backend from scratch", "Testing, refining, and deploying projects"] },
+  { title: "App development", short: "APP DEVELOPMENT", color: "#816376", note: "Small details. Big difference.", icon: "04", points: ["Breaking real-world problems into useful features", "Connecting APIs, databases, and application logic", "Building, debugging, and delivering complete applications"] },
 ];
 const projects = [
   { number: "01", title: "School Manager", type: "EDTECH · FULL-STACK", year: "2025", color: "#e5d9c9", image: "/assets/project-screenshots/school_management.png", description: "A friendlier home for the day-to-day of running a school—from student records and fee tracking to academic schedules.", stack: "React · Vite · Node.js · Express · MongoDB", icon: "school", facts: ["Role-based access for protected admin routes", "Intuitive student records and admin workflows", "Everything essential, brought into one place"] },
@@ -56,15 +56,19 @@ const colourStyles = `
 .project-info .stack-chips li{display:flex;align-items:center;gap:10px;margin:0;padding:11px 16px;border:1px solid rgba(38,33,28,.28);border-radius:10px;background:transparent;font-size:16px;font-weight:500;line-height:1;color:#26211c}
 .project-info .stack-chips svg{flex:none;width:24px;height:24px}
 .project-info .stack-chips .skill-badge{min-width:24px;height:24px}
-.door-pop{position:fixed;z-index:200;box-sizing:border-box;padding:24px 22px 20px;border-radius:16px;background:#ebe4d8;background:color-mix(in srgb,var(--detail-color) 20%,#f1ebe0);border:1px solid color-mix(in srgb,var(--detail-color) 30%,transparent);color:#26211c;box-shadow:0 22px 46px -22px rgba(38,33,28,.4)}
-.door-pop .pop-overline{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.12em;color:var(--detail-color)}
-.door-pop h3{margin:0 0 6px;font-size:1.7rem;line-height:1.1;color:inherit}
-.door-pop p{margin:0 0 16px;font-size:15px;line-height:1.5;opacity:.88}
+.doors-wall .door-tile .door-arch{perspective:1000px;transform-style:preserve-3d}
+.doors-wall .door-tile .door-panel{transform-origin:left center;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.22,.75,.18,1);will-change:transform}
+.doors-wall .door-tile.door-active .door-panel{transform:perspective(1000px) rotateY(-62deg)}
+@media (prefers-reduced-motion:reduce){.doors-wall .door-tile .door-panel{transition-duration:.2s}}
+.door-pop{position:fixed;z-index:300;box-sizing:border-box;padding:24px 22px 20px;border-radius:16px;background:rgba(248,244,236,.88);border:1px solid rgba(255,255,255,.72);color:color-mix(in srgb,var(--detail-color) 78%,#26211c);box-shadow:0 14px 38px rgba(38,33,28,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:none}
+.door-pop .pop-overline{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.12em;color:color-mix(in srgb,var(--detail-color) 78%,#26211c)}
+.door-pop h3{margin:0 0 6px;font-size:1.7rem;line-height:1.1;color:color-mix(in srgb,var(--detail-color) 78%,#26211c)}
+.door-pop p{margin:0 0 16px;font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--detail-color) 78%,#26211c);opacity:1}
 .door-pop ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px}
-.door-pop li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.4}
-.door-pop li span{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%;background:color-mix(in srgb,var(--detail-color) 22%,transparent);color:var(--detail-color)}
-.door-pop .pop-close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--detail-color) 16%,transparent);color:inherit;cursor:pointer}
-.door-pop .pop-link{display:inline-flex;align-items:center;gap:6px;padding:0 0 3px;border:0;border-bottom:1px solid rgba(38,33,28,.45);background:transparent;color:inherit;font-size:14px;cursor:pointer}
+.door-pop li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.4;color:color-mix(in srgb,var(--detail-color) 78%,#26211c)}
+.door-pop li span{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%;background:color-mix(in srgb,var(--detail-color) 16%,transparent);color:var(--detail-color)}
+.door-pop .pop-close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--detail-color) 12%,transparent);color:var(--detail-color);cursor:pointer;pointer-events:auto}
+.door-pop .pop-link{display:inline-flex;align-items:center;gap:6px;padding:0 0 3px;border:0;border-bottom:1px solid color-mix(in srgb,var(--detail-color) 65%,transparent);background:transparent;color:var(--detail-color);font-size:14px;cursor:pointer;pointer-events:auto}
 .doors-cue{display:none}
 @media (max-width:759px){
 .doors-cue{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
@@ -77,6 +81,20 @@ const colourStyles = `
 @keyframes doorsNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.doors-swipe svg{animation:none}}
 .pull-cord .cord-hint{position:absolute;right:calc(100% + 8px);bottom:4px;white-space:nowrap;padding:7px 12px;border-radius:999px;background:#26211c;color:#f4efe6;font-size:12px;line-height:1;pointer-events:none;opacity:1!important;visibility:visible!important}
+.door-pop{
+  border:1.5px solid #c9a24b;
+  box-shadow:
+    0 14px 38px rgba(38,33,28,.14),
+    0 0 0 3px rgba(201,162,75,.18),
+    inset 0 0 0 4px rgba(248,244,236,.9),
+    inset 0 0 0 5px rgba(201,162,75,.5);
+}
+.door-pop::before,.door-pop::after{
+  content:"";position:absolute;left:50%;width:46px;height:3px;transform:translateX(-50%);
+  border-radius:2px;background:linear-gradient(90deg,transparent,#c9a24b,transparent);pointer-events:none
+}
+.door-pop::before{top:-2px}
+.door-pop::after{bottom:-2px}
 `;
 const skillLogos = {
   "React": { hex: "61DAFB", path: "M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z" },
@@ -232,6 +250,10 @@ function App() {
   const [doorPage, setDoorPage] = useState(0);
   const [doorsSwiped, setDoorsSwiped] = useState(false);
   const [doorPop, setDoorPop] = useState(null);
+  const doorAutoTimerRef = useRef(null);
+  const doorAutoInViewRef = useRef(false);
+  const doorAutoStoppedRef = useRef(false);
+  const doorAutoIndexRef = useRef(0);
   const tickingRef = useRef(false);
   const portraitUrl = "/assets/potfolio_image.jpeg";
 
@@ -281,7 +303,7 @@ function App() {
   }, [pageReady, reduce]);
 
   useEffect(() => {
-    const onKey = (event) => { if (event.key === "Escape") { setContactOpen(false); setAbilityOpen(false); setActiveDoor(null); setMenuOpen(false); } };
+    const onKey = (event) => { if (event.key === "Escape") { stopDoorShowcase(); setContactOpen(false); setAbilityOpen(false); setActiveDoor(null); setDoorPop(null); setMenuOpen(false); } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
@@ -348,6 +370,77 @@ function App() {
     if (wall) wall.style.setProperty("--light-x", `${rect.left - wall.getBoundingClientRect().left + rect.width / 2}px`);
     setColour(true, { x: rect.left + rect.width / 2, y: rect.top + rect.height * 0.4 });
   };
+
+  const stopDoorShowcase = () => {
+    doorAutoStoppedRef.current = true;
+    doorAutoInViewRef.current = false;
+    if (doorAutoTimerRef.current) {
+      window.clearTimeout(doorAutoTimerRef.current);
+      doorAutoTimerRef.current = null;
+    }
+  };
+
+  const openDoorAt = (index, tile = null) => {
+    const door = tile || railRef.current?.querySelectorAll(".door-tile")[index];
+    if (!door) return;
+    const rect = door.getBoundingClientRect();
+    const width = Math.min(320, window.innerWidth - 24);
+    const left = Math.min(Math.max(rect.left + rect.width / 2 - width / 2, 12), window.innerWidth - width - 12);
+    const top = Math.min(Math.max(rect.top + rect.height / 2, 170), window.innerHeight - 170);
+    setDoorPop({ left, top, width, ox: rect.left + rect.width / 2 - left, scrollY: window.scrollY });
+    setActiveDoor(index);
+    setSelectedProject(index % projects.length);
+    lightFromDoor(door);
+  };
+
+  // Open the first door when the services wall enters view, then close it after 15 seconds.
+  // No other doors open automatically; the visitor chooses those manually.
+  useEffect(() => {
+    if (!pageReady || !wallRef.current || !("IntersectionObserver" in window)) return undefined;
+    const wall = wallRef.current;
+
+    const stopAndClose = () => {
+      if (!doorAutoInViewRef.current) return;
+      stopDoorShowcase();
+      setActiveDoor(null);
+      setDoorPop(null);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        stopAndClose();
+        return;
+      }
+
+      if (doorAutoStoppedRef.current || doorAutoInViewRef.current) return;
+
+      doorAutoInViewRef.current = true;
+      doorAutoIndexRef.current = 0;
+
+      // Open the first door immediately when the section becomes visible.
+      openDoorAt(0);
+
+      // Automatically close the first door after 15 seconds.
+      // The visitor can then choose any other door manually.
+      doorAutoTimerRef.current = window.setTimeout(() => {
+        if (doorAutoStoppedRef.current) return;
+        setActiveDoor(null);
+        setDoorPop(null);
+        doorAutoTimerRef.current = null;
+      }, 15000);
+    }, { threshold: 0.18, rootMargin: "0px 0px -12% 0px" });
+
+    observer.observe(wall);
+
+    return () => {
+      observer.disconnect();
+      if (doorAutoTimerRef.current) {
+        window.clearTimeout(doorAutoTimerRef.current);
+        doorAutoTimerRef.current = null;
+      }
+    };
+  }, [pageReady]);
+
   useEffect(() => {
     if (activeDoor === null) return undefined;
     const close = () => { setActiveDoor(null); setDoorPop(null); };
@@ -373,6 +466,7 @@ function App() {
     setSelectedProject(index % projects.length);
     setActiveDoor(index);
   };
+  const canHover = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const featuredStory = timeline[activeStory];
   const storyTints = ["#d9aa87", "#d0a6a7", "#d6c38c", "#b8aa9a", "#9dada9", "#a9b4c2", "#c2adc4"];
 
@@ -425,17 +519,21 @@ function App() {
               key={service.title}
               className={`door-tile ${activeDoor === index ? "door-active" : ""} ${activeDoor !== null && activeDoor !== index ? "door-muted" : ""}`}
               style={{ "--door-color": service.color }}
+              onMouseEnter={(event) => {
+                if (!canHover()) return;          // touch devices keep tap behaviour
+                stopDoorShowcase();               // manual choice cancels the 15s auto-close
+                if (activeDoor !== index) openDoorAt(index, event.currentTarget);
+              }}
               onClick={(event) => {
-                // The text pops out of the clicked door; clicking it again closes it.
+                stopDoorShowcase();
+                if (canHover()) {
+                  // Desktop: hover already opened it, so a click must not close it again
+                  if (activeDoor !== index) openDoorAt(index, event.currentTarget);
+                  return;
+                }
+                // Touch: tap toggles
                 if (activeDoor === index) { setActiveDoor(null); setDoorPop(null); return; }
-                const rect = event.currentTarget.getBoundingClientRect();
-                const width = Math.min(320, window.innerWidth - 24);
-                const left = Math.min(Math.max(rect.left + rect.width / 2 - width / 2, 12), window.innerWidth - width - 12);
-                const top = Math.min(Math.max(rect.top + rect.height / 2, 170), window.innerHeight - 170);
-                setDoorPop({ left, top, width, ox: rect.left + rect.width / 2 - left, scrollY: window.scrollY });
-                setActiveDoor(index);
-                setSelectedProject(index % projects.length);
-                lightFromDoor(event.currentTarget);
+                openDoorAt(index, event.currentTarget);
               }}
               aria-expanded={activeDoor === index}
               aria-label={`Explore ${service.title}`}
@@ -447,8 +545,8 @@ function App() {
             </button>)}
           </div><div className="wall-baseboard" /><div className="wall-floor" /></div>
           <div className="doors-cue"><div className="doors-dots">{services.map((service, i) => <button key={service.title} type="button" className={i === doorPage ? "dot-on" : ""} aria-label={`Show ${service.title}`} onClick={() => goToDoor(i)} />)}</div>{!doorsSwiped && <span className="doors-swipe">Swipe to see all {services.length} doors <ArrowRight size={13} /></span>}</div>
-          <AnimatePresence>{activeDoor !== null && doorPop && <motion.div className="door-pop" key={activeDoor} role="dialog" aria-label={services[activeDoor].title} initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6 }} transition={{ type: "spring", stiffness: 320, damping: 26 }} style={{ left: doorPop.left, top: doorPop.top, width: doorPop.width, y: "-50%", transformOrigin: `${doorPop.ox}px 50%`, "--detail-color": services[activeDoor].color }}>
-            <button className="pop-close" aria-label="Close" onClick={() => { setActiveDoor(null); setDoorPop(null); }}><X size={16} /></button>
+          <AnimatePresence>{activeDoor !== null && doorPop && <motion.div className="door-pop" key={activeDoor} role="dialog" aria-label={services[activeDoor].title} initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6 }} transition={{ type: "spring", stiffness: 320, damping: 26, delay: reduce ? 0 : 0.48 }} style={{ left: doorPop.left, top: doorPop.top, width: doorPop.width, y: "-50%", transformOrigin: `${doorPop.ox}px 50%`, "--detail-color": services[activeDoor].color }}>
+            <button className="pop-close" aria-label="Close" onClick={() => { stopDoorShowcase(); setActiveDoor(null); setDoorPop(null); }}><X size={16} /></button>
             <span className="pop-overline">{services[activeDoor].short}</span>
             <h3>{services[activeDoor].title}<span>.</span></h3>
             <p>{services[activeDoor].note}</p>
