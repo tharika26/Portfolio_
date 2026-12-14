@@ -56,6 +56,15 @@ const colourStyles = `
 .project-info .stack-chips li{display:flex;align-items:center;gap:10px;margin:0;padding:11px 16px;border:1px solid rgba(38,33,28,.28);border-radius:10px;background:transparent;font-size:16px;font-weight:500;line-height:1;color:#26211c}
 .project-info .stack-chips svg{flex:none;width:24px;height:24px}
 .project-info .stack-chips .skill-badge{min-width:24px;height:24px}
+.door-pop{position:fixed;z-index:200;box-sizing:border-box;padding:24px 22px 20px;border-radius:16px;background:#ebe4d8;background:color-mix(in srgb,var(--detail-color) 20%,#f1ebe0);border:1px solid color-mix(in srgb,var(--detail-color) 30%,transparent);color:#26211c;box-shadow:0 22px 46px -22px rgba(38,33,28,.4)}
+.door-pop .pop-overline{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.12em;color:var(--detail-color)}
+.door-pop h3{margin:0 0 6px;font-size:1.7rem;line-height:1.1;color:inherit}
+.door-pop p{margin:0 0 16px;font-size:15px;line-height:1.5;opacity:.88}
+.door-pop ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px}
+.door-pop li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.4}
+.door-pop li span{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%;background:color-mix(in srgb,var(--detail-color) 22%,transparent);color:var(--detail-color)}
+.door-pop .pop-close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--detail-color) 16%,transparent);color:inherit;cursor:pointer}
+.door-pop .pop-link{display:inline-flex;align-items:center;gap:6px;padding:0 0 3px;border:0;border-bottom:1px solid rgba(38,33,28,.45);background:transparent;color:inherit;font-size:14px;cursor:pointer}
 .doors-cue{display:none}
 @media (max-width:759px){
 .doors-cue{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
@@ -222,6 +231,7 @@ function App() {
   const colourRef = useRef(false);
   const [doorPage, setDoorPage] = useState(0);
   const [doorsSwiped, setDoorsSwiped] = useState(false);
+  const [doorPop, setDoorPop] = useState(null);
   const tickingRef = useRef(false);
   const portraitUrl = "/assets/potfolio_image.jpeg";
 
@@ -338,6 +348,16 @@ function App() {
     if (wall) wall.style.setProperty("--light-x", `${rect.left - wall.getBoundingClientRect().left + rect.width / 2}px`);
     setColour(true, { x: rect.left + rect.width / 2, y: rect.top + rect.height * 0.4 });
   };
+  useEffect(() => {
+    if (activeDoor === null) return undefined;
+    const close = () => { setActiveDoor(null); setDoorPop(null); };
+    const onScroll = () => { if (doorPop && Math.abs(window.scrollY - doorPop.scrollY) > 80) close(); };
+    const onDown = (event) => { if (!event.target.closest(".door-pop") && !event.target.closest(".door-tile")) close(); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", close);
+    document.addEventListener("pointerdown", onDown);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", close); document.removeEventListener("pointerdown", onDown); };
+  }, [activeDoor, doorPop]);
   const toggleCord = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
     setColour(!colourRef.current, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
@@ -406,11 +426,16 @@ function App() {
               className={`door-tile ${activeDoor === index ? "door-active" : ""} ${activeDoor !== null && activeDoor !== index ? "door-muted" : ""}`}
               style={{ "--door-color": service.color }}
               onClick={(event) => {
-                // The text opens on click or tap only, so nothing pops open on hover.
-                const opening = activeDoor !== index;
-                setActiveDoor(opening ? index : null);
+                // The text pops out of the clicked door; clicking it again closes it.
+                if (activeDoor === index) { setActiveDoor(null); setDoorPop(null); return; }
+                const rect = event.currentTarget.getBoundingClientRect();
+                const width = Math.min(320, window.innerWidth - 24);
+                const left = Math.min(Math.max(rect.left + rect.width / 2 - width / 2, 12), window.innerWidth - width - 12);
+                const top = Math.min(Math.max(rect.top + rect.height / 2, 170), window.innerHeight - 170);
+                setDoorPop({ left, top, width, ox: rect.left + rect.width / 2 - left, scrollY: window.scrollY });
+                setActiveDoor(index);
                 setSelectedProject(index % projects.length);
-                if (opening) lightFromDoor(event.currentTarget);
+                lightFromDoor(event.currentTarget);
               }}
               aria-expanded={activeDoor === index}
               aria-label={`Explore ${service.title}`}
@@ -422,7 +447,14 @@ function App() {
             </button>)}
           </div><div className="wall-baseboard" /><div className="wall-floor" /></div>
           <div className="doors-cue"><div className="doors-dots">{services.map((service, i) => <button key={service.title} type="button" className={i === doorPage ? "dot-on" : ""} aria-label={`Show ${service.title}`} onClick={() => goToDoor(i)} />)}</div>{!doorsSwiped && <span className="doors-swipe">Swipe to see all {services.length} doors <ArrowRight size={13} /></span>}</div>
-          <AnimatePresence mode="wait">{activeDoor !== null && <motion.div className="door-detail" key={activeDoor} initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: reduce ? 0.2 : 0.3 }} style={{ "--detail-color": services[activeDoor].color }}><div className="detail-overline"><span className="detail-light" /> A LITTLE MORE ABOUT {services[activeDoor].short}</div><div className="detail-main"><div><h3>{services[activeDoor].title}<span>.</span></h3><p>{services[activeDoor].note}</p></div><ul>{services[activeDoor].points.map((point) => <li key={point}><span><Check size={14} /></span>{point}</li>)}</ul><button className="text-link" onClick={() => scrollTo("#projects")}>See it in my work <ArrowUp size={15} /></button></div></motion.div>}</AnimatePresence>
+          <AnimatePresence>{activeDoor !== null && doorPop && <motion.div className="door-pop" key={activeDoor} role="dialog" aria-label={services[activeDoor].title} initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6 }} transition={{ type: "spring", stiffness: 320, damping: 26 }} style={{ left: doorPop.left, top: doorPop.top, width: doorPop.width, y: "-50%", transformOrigin: `${doorPop.ox}px 50%`, "--detail-color": services[activeDoor].color }}>
+            <button className="pop-close" aria-label="Close" onClick={() => { setActiveDoor(null); setDoorPop(null); }}><X size={16} /></button>
+            <span className="pop-overline">{services[activeDoor].short}</span>
+            <h3>{services[activeDoor].title}<span>.</span></h3>
+            <p>{services[activeDoor].note}</p>
+            <ul>{services[activeDoor].points.map((point) => <li key={point}><span><Check size={12} /></span>{point}</li>)}</ul>
+            <button className="pop-link" onClick={() => { setActiveDoor(null); setDoorPop(null); scrollTo("#projects"); }}>See it in my work <ArrowUp size={14} /></button>
+          </motion.div>}</AnimatePresence>
           <div className="work-bottom"><span>FOUR LITTLE DOORS, LOTS OF POSSIBILITIES</span><span>DRAG OR SWIPE TO EXPLORE <ArrowRight size={13} /></span></div>
         </section>
 
