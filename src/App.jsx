@@ -405,21 +405,12 @@ function App() {
               key={service.title}
               className={`door-tile ${activeDoor === index ? "door-active" : ""} ${activeDoor !== null && activeDoor !== index ? "door-muted" : ""}`}
               style={{ "--door-color": service.color }}
-              onMouseEnter={(event) => {
-                setActiveDoor(index);
-                setSelectedProject(index % projects.length);
-                lightFromDoor(event.currentTarget);
-              }}
-              onFocus={(event) => {
-                setActiveDoor(index);
-                setSelectedProject(index % projects.length);
-                lightFromDoor(event.currentTarget);
-              }}
               onClick={(event) => {
-                // Keep tap interaction for touchscreens; hovering handles desktop.
-                setActiveDoor((current) => current === index ? null : index);
+                // The text opens on click or tap only, so nothing pops open on hover.
+                const opening = activeDoor !== index;
+                setActiveDoor(opening ? index : null);
                 setSelectedProject(index % projects.length);
-                lightFromDoor(event.currentTarget);
+                if (opening) lightFromDoor(event.currentTarget);
               }}
               aria-expanded={activeDoor === index}
               aria-label={`Explore ${service.title}`}
